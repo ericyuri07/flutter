@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uniguairaca/components/saudacao.dart';
 import 'package:uniguairaca/models/administrador.dart';
 import 'package:uniguairaca/models/usuario-comum.dart';
 import 'package:uniguairaca/models/usuario.dart';
@@ -107,14 +108,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: const Text('Olá Flutter')),
-        body: const Center(
+        backgroundColor: Colors.blueAccent,
+        body: Center(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("Hello World", style: TextStyle(fontSize: 24)),
-              Text("Hello World", style: TextStyle(fontSize: 40)),
+              Saudacao(nome: "Eric"),
+              Saudacao(nome: "Mateus"),
             ],
           ),
         ),
