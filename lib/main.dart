@@ -105,10 +105,12 @@ void setExemplo() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+  static const IconData alarm = IconData(0xe072, fontFamily: 'MaterialIcons');
+  static const IconData cll = IconData(0xe78c, fontFamily: 'MaterialIcons');
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       home: Scaffold(
         backgroundColor: Colors.blueAccent,
         body: Center(
@@ -117,6 +119,24 @@ class MyApp extends StatelessWidget {
             children: [
               Saudacao(nome: "Eric"),
               Saudacao(nome: "Mateus"),
+              Text(
+                'Titulo da Aula',
+                style: TextStyle(color: Colors.greenAccent),
+              ),
+              Icon(MyApp.alarm, color: Colors.white, size: 24.0),
+              Icon(MyApp.cll, color: Colors.amberAccent, size: 24.0),
+              Icon(
+                Icons.favorite,
+                color: Colors.pink,
+                size: 24.0,
+                semanticLabel: 'Text to announce in accessibility modes',
+              ),
+              Image.asset(
+                '../assets/images/logo.jpg',
+                height: 180,
+                width: 180,
+                fit: BoxFit.cover,
+              ),
             ],
           ),
         ),
