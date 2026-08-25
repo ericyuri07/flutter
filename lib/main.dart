@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:uniguairaca/components/profile_card.dart';
 import 'package:uniguairaca/components/saudacao.dart';
 import 'package:uniguairaca/models/administrador.dart';
 import 'package:uniguairaca/models/usuario-comum.dart';
 import 'package:uniguairaca/models/usuario.dart';
+import 'package:uniguairaca/components/profile_card.dart';
 
 void main() {
   String nome = 'Luis';
@@ -112,33 +114,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        backgroundColor: Colors.blueAccent,
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Saudacao(nome: "Eric"),
-              Saudacao(nome: "Mateus"),
-              Text(
-                'Titulo da Aula',
-                style: TextStyle(color: Colors.greenAccent),
-              ),
-              Icon(MyApp.alarm, color: Colors.white, size: 24.0),
-              Icon(MyApp.cll, color: Colors.amberAccent, size: 24.0),
-              Icon(
-                Icons.favorite,
-                color: Colors.pink,
-                size: 24.0,
-                semanticLabel: 'Text to announce in accessibility modes',
-              ),
-              Image.asset(
-                '../assets/images/logo.jpg',
-                height: 180,
-                width: 180,
-                fit: BoxFit.cover,
-              ),
-            ],
-          ),
+        appBar: AppBar(title: const Text('Aula componentes')),
+        body: ListView(
+          children: const [
+            ProfileCard(name: 'Mateus', role: 'Professor'),
+            ProfileCard(name: 'Eric', role: 'BOSS'),
+            ProfileCard(name: 'Edu', role: 'CX'),
+          ],
         ),
       ),
     );
